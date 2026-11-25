@@ -172,47 +172,27 @@ int main()
             cout << "Who goes first? rock, paper, or scissors?: ";
             cin >> minigame_1;
 
-            // Turn the player's input all lowercase
             minigame_1 = ToLowercase(minigame_1);
 
-            if(AI_minigame_1 == "rock"){
-                if(minigame_1 == "rock"){
-
-                }
-                else if(minigame_1 == "paper"){
-                    RPS = 1;
-                    break;
-                }
-                else if (minigame_1 == "scissors"){
-                    RPS = 2;
-                    break;
-                }
+            if (minigame_1 != "rock" && minigame_1 != "paper" && minigame_1 != "scissors"){
+                cout << "Invalid choice. Try again.\n";
+                continue;
             }
-            if(AI_minigame_1 == "paper"){
-                if(minigame_1 == "rock"){
-                    RPS = 2;
-                    break;
-                }
-                else if(minigame_1 == "paper"){
 
-                }
-                else if (minigame_1 == "scissors"){
-                    RPS = 1;
-                    break;
-                }
+            // Tie: no decision, play again
+            if (AI_minigame_1 == minigame_1){
+                continue;
             }
-            if(AI_minigame_1 == "scissors"){
-                if(minigame_1 == "rock"){
-                    RPS = 1;
-                    break;
-                }
-                else if(minigame_1 == "paper"){
-                    RPS = 2;
-                    break;
-                }
-                else if (minigame_1 == "scissors"){
-
-                }
+            // rock beats scissors, scissors beats paper, paper beats rock
+            else if ((AI_minigame_1 == "rock" && minigame_1 == "paper") ||
+                     (AI_minigame_1 == "paper" && minigame_1 == "scissors") ||
+                     (AI_minigame_1 == "scissors" && minigame_1 == "rock")){
+                RPS = 1;   // player won
+                break;
+            }
+            else{
+                RPS = 2;   // player lost
+                break;
             }
         }
     }
