@@ -4,6 +4,7 @@
 #include <cstdlib>   // rand(), srand()
 #include <vector>    // list of names
 #include <ctime>     // time() for seeding rand
+#include <cctype>
 #include "headers/helpers.h"  // ReadInt() and other shared helpers
 using namespace std;
 
@@ -132,6 +133,7 @@ int main()
     //1 = game over, 0 = continue
     int gameover = 0;
     string minigame_1 = "";
+    string AI_minigame_1 = "";
     // NPC fighter (changes every game)
     Fighter_API::Fighter f1 = Fighter_API::Generate_Fighter();
     // Player fighter (load progress, or create + save if no save exists)
@@ -144,29 +146,71 @@ int main()
         cout << endl << "VS" << endl;
         cout << endl << "FIGHTER 1: " << f2.FighterName << ": " << f2.Health << "/" << f2.Strength << "/" + f2.Durability << endl;
 
-        // rock paper scissors.
+        while(true){
+            // rock paper scissors.
 
-        //AI turn
-        int random_minigame_1 = rand() % 3;
-        switch(random_minigame_1){
-            case 0:
-            cout << "NPC: Rock";
-            break;
-            case 1:
-            cout << "NPC: Paper";
-            break;
-            case 2:
-            cout << "NPC: Scissors";
-            break;
-            default:
-            cout << "NPC: None";
+            //AI turn
+            int random_minigame_1 = rand() % 3;
+            switch(random_minigame_1){
+                case 0:
+                cout << "NPC: Rock";
+                AI_minigame_1 = "rock";
+                break;
+                case 1:
+                cout << "NPC: Paper";
+                AI_minigame_1 = "paper";
+                break;
+                case 2:
+                cout << "NPC: scissors";
+                AI_minigame_1 = "scissors";
+                break;
+                default:
+                cout << "NPC: None";
+            }
+
+            //Player turn
+            cout << "Who goes first? rock, paper, or scissors?: ";
+            cin >> minigame_1;
+
+            // Turn the player's input all lowercase (from <cctype>)
+            for (char &c : minigame_1){
+                c = std::tolower(c);
+            }
+
+            if(AI_minigame_1 == "rock"){
+                if(minigame_1 == "rock"){
+                    break;
+                }
+                else if(minigame_1 == "paper"){
+                    break;
+                }
+                else if (minigame_1 == "scissors"){
+
+                }
+            }
+            if(AI_minigame_1 == "paper"){
+                if(minigame_1 == "rock"){
+                    break;
+                }
+                else if(minigame_1 == "paper"){
+
+                }
+                else if (minigame_1 == "scissors"){
+                    break;
+                }
+            }
+            if(AI_minigame_1 == "scissors"){
+                if(minigame_1 == "rock"){
+                    break;
+                }
+                else if(minigame_1 == "paper"){
+                    break;
+                }
+                else if (minigame_1 == "scissors"){
+
+                }
+            }
         }
-
-        //Player turn
-        cout << "Who goes first? rock, paper, or scissors?: ";
-        cin >> minigame_1;
-
-        gameover = 1;
     }
 
     return 0;
