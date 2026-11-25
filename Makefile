@@ -14,6 +14,7 @@ LDFLAGS  :=                           # linker flags (none needed)
 
 # ---- Sources & output -----------------------------------------
 SOURCES  := main.cpp                   # all source files to compile
+HEADERS  := headers/helpers.h          # header files (not compiled, but tracked)
 TARGET   := eyeforeye                  # name of the final executable
 
 # ---- Targets --------------------------------------------------
@@ -23,7 +24,8 @@ all: $(TARGET)
 
 # $(TARGET): compile and link all sources into the executable
 #   -o $@ writes the output using the target's name
-$(TARGET): $(SOURCES)
+#   Headers are listed as prerequisites so `make` rebuilds when a header changes
+$(TARGET): $(SOURCES) $(HEADERS)
 	$(CXX) $(CXXFLAGS) $(LDFLAGS) -o $@ $(SOURCES)
 
 # clean: remove the built executable

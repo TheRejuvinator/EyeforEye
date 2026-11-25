@@ -5,6 +5,7 @@
 #include <limits>    // numeric_limits
 #include <vector>    // list of names
 #include <ctime>     // time() for seeding rand
+#include "headers/helpers.h"  // ReadInt() and other shared helpers
 using namespace std;
 
 class Fighter{
@@ -32,41 +33,6 @@ class Fighter{
     private:
     int six_dice;   // up to 6 dice, 2 values each
 };
-
-// Reads a valid integer from cin, re-asking until the input is a whole number.
-// Reads the input as text and checks that it is all digits,
-// so input like "amy" or "1.52" is rejected and you are told to try again.
-int ReadInt(const string &prompt){
-    string input;
-    while (true){
-        cout << prompt;
-        if (!(cin >> input)){
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "That is not a valid whole number. Try again.\n";
-            continue;
-        }
-        // Every character must be a digit (an optional leading minus is allowed)
-        bool valid = !input.empty();
-        size_t start = 0;
-        if (input[0] == '-'){
-            start = 1;
-        }
-        for (size_t i = start; i < input.size(); i++){
-            if (input[i] < '0' || input[i] > '9'){
-                valid = false;
-                break;
-            }
-        }
-        // 9 digits after the sign always fits in an int
-        if (valid && input.size() - start <= 9){
-            return stoi(input);
-        }
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "That is not a valid whole number. Try again.\n";
-    }
-}
 
 Fighter Character_creation(){
     // No save file: custom character creation, then save it
@@ -179,11 +145,27 @@ int main()
 
         // rock paper scissors.
 
+        //AI turn
+        int random_minigame_1 = rand() % 3;
+        switch(random_minigame_1){
+            case 0:
+            cout << "NPC: Rock";
+            break;
+            case 1:
+            cout << "NPC: Paper";
+            break;
+            case 2:
+            cout << "NPC: Scissors";
+            break;
+            default:
+            cout << "NPC: None";
+        }
+
+        //Player turn
         cout << "Who goes first? rock, paper, or scissors?: ";
         cin >> minigame_1;
 
         gameover = 1;
-
     }
 
     return 0;
