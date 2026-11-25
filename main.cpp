@@ -4,7 +4,7 @@
 #include <cstdlib>   // rand(), srand()
 #include <vector>    // list of names
 #include <ctime>     // time() for seeding rand
-#include "headers/helpers.h"  // ReadInt() and other shared helpers
+#include "headers/helpers.hpp"  // ReadInt() and other shared helpers
 using namespace std;
 
 namespace Fighter_API {
@@ -169,7 +169,7 @@ int main()
             }
 
             //Player turn
-            cout << "Who goes first? rock, paper, or scissors?: ";
+            cout << endl << "Who goes first? rock, paper, or scissors?: ";
             cin >> minigame_1;
 
             minigame_1 = ToLowercase(minigame_1);
@@ -181,6 +181,7 @@ int main()
 
             // Tie: no decision, play again
             if (AI_minigame_1 == minigame_1){
+                cout << "Tie, Try again.\n";
                 continue;
             }
             // rock beats scissors, scissors beats paper, paper beats rock
