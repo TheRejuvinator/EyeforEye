@@ -4,7 +4,6 @@
 #include <cstdlib>   // rand(), srand()
 #include <vector>    // list of names
 #include <ctime>     // time() for seeding rand
-#include <cctype>
 #include "headers/helpers.h"  // ReadInt() and other shared helpers
 using namespace std;
 
