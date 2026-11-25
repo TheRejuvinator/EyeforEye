@@ -6,6 +6,7 @@
 #include <iostream>
 #include <string>
 #include <limits>    // numeric_limits
+#include <cctype>    // std::tolower
 using namespace std;
 
 // Reads a valid integer from cin, re-asking until the input is a whole number.
@@ -42,4 +43,14 @@ inline int ReadInt(const string &prompt){
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cout << "That is not a valid whole number. Try again.\n";
     }
+}
+
+// Converts a string to lowercase and returns it.
+// Works on any string, e.g. ToLowercase("Rock") -> "rock".
+inline string ToLowercase(const string &s){
+    string result = s;
+    for (char &c : result){
+        c = std::tolower(c);
+    }
+    return result;
 }

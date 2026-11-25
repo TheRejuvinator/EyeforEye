@@ -145,9 +145,10 @@ int main()
         cout << endl << "FIGHTER 1: " << f2.FighterName << ": " << f2.Health << "/" << f2.Strength << "/" + f2.Durability << endl;
         cout << endl << "VS" << endl;
         cout << endl << "FIGHTER 1: " << f2.FighterName << ": " << f2.Health << "/" << f2.Strength << "/" + f2.Durability << endl;
-
+        int RPS = 3;
         while(true){
             // rock paper scissors.
+            // if RPS is 1 = won, else if 2 = lost, set to 3 indicating no decision//
 
             //AI turn
             int random_minigame_1 = rand() % 3;
@@ -172,38 +173,42 @@ int main()
             cout << "Who goes first? rock, paper, or scissors?: ";
             cin >> minigame_1;
 
-            // Turn the player's input all lowercase (from <cctype>)
-            for (char &c : minigame_1){
-                c = std::tolower(c);
-            }
+            // Turn the player's input all lowercase
+            minigame_1 = ToLowercase(minigame_1);
 
             if(AI_minigame_1 == "rock"){
                 if(minigame_1 == "rock"){
-                    break;
+
                 }
                 else if(minigame_1 == "paper"){
+                    RPS = 1;
                     break;
                 }
                 else if (minigame_1 == "scissors"){
-
+                    RPS = 2;
+                    break;
                 }
             }
             if(AI_minigame_1 == "paper"){
                 if(minigame_1 == "rock"){
+                    RPS = 2;
                     break;
                 }
                 else if(minigame_1 == "paper"){
 
                 }
                 else if (minigame_1 == "scissors"){
+                    RPS = 1;
                     break;
                 }
             }
             if(AI_minigame_1 == "scissors"){
                 if(minigame_1 == "rock"){
+                    RPS = 1;
                     break;
                 }
                 else if(minigame_1 == "paper"){
+                    RPS = 2;
                     break;
                 }
                 else if (minigame_1 == "scissors"){
