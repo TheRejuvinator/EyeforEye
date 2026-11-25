@@ -2,11 +2,12 @@
 #include <string>
 #include <fstream>
 #include <cstdlib>   // rand(), srand()
-#include <limits>    // numeric_limits
 #include <vector>    // list of names
 #include <ctime>     // time() for seeding rand
 #include "headers/helpers.h"  // ReadInt() and other shared helpers
 using namespace std;
+
+namespace Fighter_API {
 
 class Fighter{
     public:
@@ -91,7 +92,9 @@ Fighter Generate_Fighter(){
     return Fighter(name, health, strength, durability);
 }
 
-void Save(Fighter &f){
+} 
+
+void Save(Fighter_API::Fighter &f){
     string filename = "save.txt";
     ifstream check(filename);
     bool exists = (bool)check;
@@ -105,13 +108,13 @@ void Save(Fighter &f){
     out << f.FighterName << " " << f.Health << " " << f.Strength << " " << f.Durability << endl;
 }
 
-Fighter Load(){
+Fighter_API::Fighter Load(){
     string filename = "save.txt";
     ifstream check(filename);
     bool exists = (bool)check;
     check.close();
     if (!exists){
-        Fighter i = Character_creation();
+        Fighter_API::Fighter i = Fighter_API::Character_creation();
         Save(i);
         return i;
     }
@@ -121,10 +124,8 @@ Fighter Load(){
     int health, strength, durability;
     in >> name >> health >> strength >> durability;
     in.close();
-    return Fighter(name, health, strength, durability);
+    return Fighter_API::Fighter(name, health, strength, durability);
 }
-
-
 
 int main()
 {
@@ -132,9 +133,9 @@ int main()
     int gameover = 0;
     string minigame_1 = "";
     // NPC fighter (changes every game)
-    Fighter f1 = Generate_Fighter();
+    Fighter_API::Fighter f1 = Fighter_API::Generate_Fighter();
     // Player fighter (load progress, or create + save if no save exists)
-    Fighter f2 = Load();
+    Fighter_API::Fighter f2 = Load();
 
     //gameplay entrance
 
