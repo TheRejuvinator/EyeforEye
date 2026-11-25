@@ -1,2 +1,89 @@
-# EyeforEye
-An open-source C++ console project that aims to replicate turn-based combat systems.
+# ⚔️ EyeforEye
+
+> An open-source C++ console project that aims to replicate turn-based combat systems.
+
+[![Version](https://img.shields.io/badge/version-0.0.0-9b59b6.svg)](https://github.com/m0nika5658/Combatsimulator)
+[![C++](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://en.cppreference.com/w/cpp)
+[![Build](https://img.shields.io/badge/build-make-success.svg)](./Makefile)
+[![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+
+---
+
+## 🗂️ Project Structure
+
+```
+EyeforEye/
+├── main.cpp      # Entry point — Player class + demo
+├── Makefile      # Build targets: build, clean, rebuild
+└── README.md     # This documentation
+```
+
+---
+
+## 🔨 Building
+
+Compile the project and produce the **`eyeforeye`** executable:
+
+```bash
+make
+```
+
+---
+
+## ▶️ Running
+
+Run the built executable:
+
+```bash
+./eyeforeye
+```
+
+### 💬 Sample Output
+
+```
+test project working
+```
+
+---
+
+## 📋 Makefile Targets
+
+| Command        | Description                            |
+|:---------------|:---------------------------------------|
+| `make`         | Build the project                      |
+| `make clean`   | Remove build artifacts                 |
+| `make rebuild` | Clean and rebuild in one step          |
+
+---
+
+## ❓ FAQ
+
+**It's not running — what should I check?**
+First make sure the project is actually built — run `make` before executing `./eyeforeye`. If you get a "command not found" error, the executable hasn't been built (or isn't in your `PATH`). On Linux/macOS, prefix the command with `./` to run the local binary. If the build itself fails, try `make rebuild` to start from a clean state.
+
+**What platforms does this support?**
+Linux, macOS, and Windows are all supported out of the box — no extra installation is required on any of them. The same `make` commands work as-is everywhere.
+
+**Where is the save file?**
+The game writes to `save.txt` in the current working directory. If it doesn't exist, the game creates a new character and saves it; otherwise it loads your previous character from there. Delete `save.txt` to start fresh.
+
+**Which compiler flags are used?**
+The `Makefile` compiles with `-std=c++17 -Wall -Wextra`, so the project targets C++17 and enables all common warnings.
+
+---
+
+## 📚 License
+
+[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+
+Copyright © 2026 GemRejuv
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at <http://www.apache.org/licenses/LICENSE-2.0>.
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
