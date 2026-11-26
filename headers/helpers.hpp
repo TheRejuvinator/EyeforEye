@@ -1,12 +1,13 @@
 #pragma once
 // ============================================================
-//  helpers.h — shared helper functions
+//  helpers.hpp — shared helper functions
 // ============================================================
 
 #include <iostream>
 #include <string>
 #include <limits>    // numeric_limits
 #include <cctype>    // std::tolower
+#include <filesystem>
 using namespace std;
 
 // Reads a valid integer from cin, re-asking until the input is a whole number.
@@ -53,4 +54,52 @@ inline string ToLowercase(const string &s){
         c = std::tolower(c);
     }
     return result;
+}
+
+// Reads one names file (a JSON object with first_names and last_names
+// arrays) and appends its names to the given vectors.
+// Both Json/Names.json and Json/Names_Modded.json share this format:
+//   { "first_names": ["James", "Maria", ...],
+//     "last_names":  ["Anderson", "Thompson", ...] }
+// Each name sits between a pair of quotes on its own line,
+// and the section header tells us which list to add it to.
+inline void ReadNames(const string &filename, vector<string> &first_names, vector<string> &last_names){
+    ifstream in(filename);
+    int section = 0;   // 0 = none, 1 = first_names, 2 = last_names
+    if (in){
+        string line, name;
+        while (getline(in, line)){
+            if (line.find("\"first_names\"") != string::npos){
+                section = 1;
+                continue;
+            }
+            if (line.find("\"last_names\"") != string::npos){
+                section = 2;
+                continue;
+            }
+            if (line.find(']') != string::npos){
+                section = 0;
+                continue;
+            }
+            size_t open = line.find('"');
+            if (open == string::npos) continue;
+            size_t close = line.find('"', open + 1);
+            if (close == string::npos) continue;
+            name = line.substr(open + 1, close - open - 1);
+            if (name.empty())
+                continue;
+            if (section == 1)
+                first_names.push_back(name);
+            else if (section == 2)
+                last_names.push_back(name);
+        }
+        in.close();
+    };
+}
+
+// Makes sure the save/ folder exists before we try to read or write
+// save/save.txt. create_directories does nothing if it already exists.
+inline void EnsureSaveDir(){
+    namespace fs = std::filesystem;
+    fs::create_directories("save");
 }

@@ -26,12 +26,12 @@ EyeforEye/
 
 | Task | Status | Progress |
 |:-----|:-------|:---------|
-| 🎮 Gameplay functionality (without the training AI stuff) | 🚧 In progress | `[███░░░░░░░░░░░░░░░░░]` 15% |
+| 🎮 Gameplay functionality (without the training AI stuff) | 🚧 In progress | `[█████████░░░░░░░░░░░]` 45% |
 | 🔁 Reworking some systems for the AI | ⏳ Not started | `[░░░░░░░░░░░░░░░░░░]` 0% |
 | 🤖 AI / NPC (TensorFlow C++ or Python) | ⏳ Not started | `[░░░░░░░░░░░░░░░░░░]` 0% |
 | ⚖️ Different model weights for difficulty (AI / NPC) | ⏳ Not started | `[░░░░░░░░░░░░░░░░░░]` 0% |
 
-**Overall progress: `[█░░░░░░░░░░░░░░░░░░░]` ≈ 4%**
+**Overall progress: `[██░░░░░░░░░░░░░░░░░░]` ≈ 11%**
 
 ---
 
@@ -80,7 +80,7 @@ First make sure the project is actually built — run `make` before executing `.
 Linux, macOS, and Windows are all supported out of the box — no extra installation is required on any of them. The same `make` commands work as-is everywhere.
 
 **Where is the save file?**
-The game writes to `save.txt` in the current working directory. If it doesn't exist, the game creates a new character and saves it; otherwise it loads your previous character from there. Delete `save.txt` to start fresh.
+The game writes to `save/save.txt`. If the `save/` folder doesn't exist, the game creates it automatically before saving. If `save/save.txt` doesn't exist, the game creates a new character and saves it; otherwise it loads your previous character from there. Delete `save/save.txt` to start fresh.
 
 **Which compiler flags are used?**
 The `Makefile` compiles with `-std=c++17 -Wall -Wextra`, so the project targets C++17 and enables all common warnings.
@@ -88,7 +88,7 @@ The `Makefile` compiles with `-std=c++17 -Wall -Wextra`, so the project targets 
 ---
 
 ## 📚 License
-Copyright © 2026 GemRejuv
+Copyright © 2026 Thorn
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

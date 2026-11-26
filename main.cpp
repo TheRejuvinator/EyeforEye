@@ -8,7 +8,6 @@
 using namespace std;
 
 namespace Fighter_API {
-
 class Fighter{
     public:
     string FighterName;
@@ -31,6 +30,17 @@ class Fighter{
         }
         return total;
     }
+
+    // Turn actions (stubs to implement)
+    void Attack(){
+    }
+    void Defend(){
+    }
+    void Parry(){
+    }
+    void Heal(){
+    }
+
     private:
     int six_dice;   // up to 6 dice, 2 values each
 };
@@ -49,7 +59,9 @@ Fighter Character_creation(){
     return Fighter(name, health, strength, durability);
 }
 
-// Picks a random fighter: name from Json/Names.json, random stats.
+// Picks a random fighter: first name and last name drawn from a combined
+// pool built from BOTH Json/Names.json and Json/Names_Modded.json,
+// plus random stats.
 Fighter Generate_Fighter(){
     // Seed the random number generator once
     static bool seeded = false;
@@ -58,33 +70,20 @@ Fighter Generate_Fighter(){
         seeded = true;
     }
 
-    // Read the names out of Json/Names.json.
-    // The file is just a JSON array of strings, e.g.:
-    //   ["James Anderson", "Maria Thompson", ...]
-    // So each name sits between a pair of quotes on its own line.
-    string filename = "Json/Names.json";
-    ifstream in(filename);
-    vector<string> names;
-    if (in){
-        string line, name;
-        while (getline(in, line)){
-            size_t open = line.find('"');
-            if (open == string::npos) continue;
-            size_t close = line.find('"', open + 1);
-            if (close == string::npos) continue;
-            name = line.substr(open + 1, close - open - 1);
-            if (!name.empty())
-                names.push_back(name);
-        }
-        in.close();
-    }
+    // Merge the names from both files so any fighter can get a
+    // first name and a last name from either list.
+    vector<string> first_names, last_names;
+    ReadNames("Json/Names.json", first_names, last_names);
+    ReadNames("Json/Names_Modded.json", first_names, last_names);
 
-    // If the file was missing or empty, fall back to a default name
-    if (names.empty()){
-        names.push_back("Mysterious Stranger");
-    }
+    // If the files were missing or empty, fall back to default names
+    if (first_names.empty())
+        first_names.push_back("Mysterious");
+    if (last_names.empty())
+        last_names.push_back("Stranger");
 
-    string name = names[rand() % names.size()];
+    string name = first_names[rand() % first_names.size()] + " " +
+                   last_names[rand() % last_names.size()];
     int health = 50 + rand() % 51;      // 50-100
     int strength = 1 + rand() % 10;     // 1-10
     int durability = 1 + rand() % 10;   // 1-10
@@ -92,10 +91,11 @@ Fighter Generate_Fighter(){
     return Fighter(name, health, strength, durability);
 }
 
-} 
+}
 
 void Save(Fighter_API::Fighter &f){
-    string filename = "save.txt";
+    string filename = "save/save.txt";
+    EnsureSaveDir();
     ifstream check(filename);
     bool exists = (bool)check;
     check.close();
@@ -109,7 +109,8 @@ void Save(Fighter_API::Fighter &f){
 }
 
 Fighter_API::Fighter Load(){
-    string filename = "save.txt";
+    string filename = "save/save.txt";
+    EnsureSaveDir();
     ifstream check(filename);
     bool exists = (bool)check;
     check.close();
@@ -126,7 +127,7 @@ Fighter_API::Fighter Load(){
     in.close();
     return Fighter_API::Fighter(name, health, strength, durability);
 }
-
+ 
 int main()
 {
     //1 = game over, 0 = continue
@@ -141,11 +142,12 @@ int main()
     //gameplay entrance
 
     while(gameover == 0){
-        cout << endl << "FIGHTER 1: " << f2.FighterName << ": " << f2.Health << "/" << f2.Strength << "/" + f2.Durability << endl;
+        cout << endl << "FIGHTER 1: " << f2.FighterName << ": " << f2.Health << "/" << f2.Strength << "/" << f2.Durability << endl;
         cout << endl << "VS" << endl;
-        cout << endl << "FIGHTER 1: " << f2.FighterName << ": " << f2.Health << "/" << f2.Strength << "/" + f2.Durability << endl;
+        cout << endl << "FIGHTER 2: " << f1.FighterName << ": " << f1.Health << "/" << f1.Strength << "/" << f1.Durability << endl;
+        vector<Fighter_API::Fighter> battle = { f2, f1 };
         int RPS = 3;
-        while(true){
+        while(RPS != 3){
             // rock paper scissors.
             // if RPS is 1 = won, else if 2 = lost, set to 3 indicating no decision//
 
@@ -196,6 +198,45 @@ int main()
                 break;
             }
         }
+
+        // Whoever won RPS goes first: player = battle[0], NPC = battle[1]
+        int turn = (RPS == 1) ? 0 : 1;
+
+        while (battle[0].Health > 0 && battle[1].Health > 0){
+            Fighter_API::Fighter &current  = battle[turn];
+            Fighter_API::Fighter &opponent = battle[1 - turn];
+
+            if (turn == 0){
+                cout << current.FighterName << " -> Attack / Defend / Parry / Heal? ";
+                string choice;
+                cin >> choice;
+                choice = ToLowercase(choice);
+                if (choice == "attack")
+                    current.Attack();
+                else if (choice == "defend")
+                    current.Defend();
+                else if (choice == "parry")
+                    current.Parry();
+                else if (choice == "heal")
+                    current.Heal();
+                else
+                    cout << "Invalid choice.\n";
+            }
+            else{
+
+                current.Attack();
+            }
+
+            turn = 1 - turn;   // hand the turn over
+        }
+
+        // Battle is over
+        if (battle[0].Health <= 0)
+            cout << battle[1].FighterName << " wins!\n";
+        else
+            cout << battle[0].FighterName << " wins!\n";
+        gameover = 1;
+
     }
 
     return 0;
