@@ -46,16 +46,6 @@ inline int ReadInt(const string &prompt){
     }
 }
 
-// Converts a string to lowercase and returns it.
-// Works on any string, e.g. ToLowercase("Rock") -> "rock".
-inline string ToLowercase(const string &s){
-    string result = s;
-    for (char &c : result){
-        c = std::tolower(c);
-    }
-    return result;
-}
-
 // Reads one names file (a JSON object with first_names and last_names
 // arrays) and appends its names to the given vectors.
 // Both Json/Names.json and Json/Names_Modded.json share this format:
@@ -96,6 +86,17 @@ inline void ReadNames(const string &filename, vector<string> &first_names, vecto
         in.close();
     };
 }
+
+// Converts a string to lowercase and returns it.
+// Works on any string, e.g. ToLowercase("Rock") -> "rock".
+inline string ToLowercase(const string &s){
+    string result = s;
+    for (char &c : result){
+        c = std::tolower(c);
+    }
+    return result;
+}
+
 
 // Makes sure the save/ folder exists before we try to read or write
 // save/save.txt. create_directories does nothing if it already exists.
