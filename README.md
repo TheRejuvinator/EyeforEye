@@ -53,14 +53,6 @@ Run the built executable:
 ./eyeforeye
 ```
 
-### 💬 Sample Output
-
-```
-test project working
-```
-
----
-
 ## 📋 Makefile Targets
 
 | Command        | Description                            |
