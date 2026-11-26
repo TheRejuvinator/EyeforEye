@@ -9,12 +9,21 @@
 
 # ---- Compiler & flags -----------------------------------------
 CXX      := g++                        # C++ compiler
-CXXFLAGS := -std=c++17 -Wall -Wextra  # C++17 standard, all warnings enabled
+CXXFLAGS := -std=c++17                # C++17 standard
+
+# Warnings are ON by default, but are an optional choice:
+#   make          build WITH warnings (-Wall -Wextra)
+#   make WARN=0   build WITHOUT warnings
+WARN     ?= 1
+ifeq ($(WARN),1)
+CXXFLAGS += -Wall -Wextra
+endif
+
 LDFLAGS  :=                           # linker flags (none needed)
 
 # ---- Sources & output -----------------------------------------
 SOURCES  := main.cpp                   # all source files to compile
-HEADERS  := headers/helpers.h          # header files (not compiled, but tracked)
+HEADERS  := headers/helpers.hpp          # header files (not compiled, but tracked)
 TARGET   := eyeforeye                  # name of the final executable
 
 # ---- Targets --------------------------------------------------
