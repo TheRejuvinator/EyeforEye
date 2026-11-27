@@ -26,12 +26,12 @@ EyeforEye/
 
 | Task | Status | Progress |
 |:-----|:-------|:---------|
-| 🎮 Gameplay functionality (without the training AI stuff) | 🚧 In progress | `[█████████░░░░░░░░░░░]` 45% |
+| 🎮 Gameplay functionality (without the training AI stuff) | 🚧 In progress | `[█████████████░░░░░░░░░]` 65% |
 | 🔁 Reworking some systems for the AI | ⏳ Not started | `[░░░░░░░░░░░░░░░░░░]` 0% |
 | 🤖 AI / NPC (TensorFlow C++ or Python) | ⏳ Not started | `[░░░░░░░░░░░░░░░░░░]` 0% |
 | ⚖️ Different model weights for difficulty (AI / NPC) | ⏳ Not started | `[░░░░░░░░░░░░░░░░░░]` 0% |
 
-**Overall progress: `[██░░░░░░░░░░░░░░░░░░]` ≈ 11%**
+**Overall progress: `[███░░░░░░░░░░░░░░░░░]` ≈ 16%**
 
 ---
 

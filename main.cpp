@@ -7,42 +7,40 @@
 #include "headers/helpers.hpp"  // ReadInt() and other shared helpers
 using namespace std;
 
+enum Action { attack, defend, parry, heal };
 namespace Fighter_API {
 class Fighter{
-    public:
+public:
     string FighterName;
     int Health;
     int Strength;
     int Durability;
+    Action stored_action;
+
     Fighter(string fightername_, int health_, int strength_, int durability_){
         FighterName = fightername_;
         Health = health_;
         Strength = strength_;
         Durability = durability_;
     }
-    // Rolls `setdice_` dice (1-6) and returns the total
-    // (2 values are stored in six_dice, then summed)
-    int rolldice(int setdice_){
-        int total = 0;
-        for (int i = 0; i < setdice_; i++){
-            six_dice = rand() % 6 + 1;   // random value 1-6
-            total += six_dice;
-        }
-        return total;
-    }
 
-    // Turn actions (stubs to implement)
-    void Attack(){
+    // Turn actions (stubs to implement) - made explicit inline functions
+    void Attack(Fighter &target) {
+        std::cout << "Fighter (" << FighterName << ") threw a punch!" << std::endl;
     }
-    void Defend(){
+    
+    void Defend(Fighter &target) {
+        std::cout << "Fighter (" << FighterName << ") guarded up!" << std::endl;
     }
-    void Parry(){
+    
+    void Parry(Fighter &target) {
+        std::cout << "Fighter (" << FighterName << ") blocked the attack!" << std::endl;
     }
-    void Heal(){
+    
+    void Heal(Fighter &target) {
+        std::cout << "Fighter (" << FighterName << ") recovered health!" << std::endl;
     }
-
-    private:
-    int six_dice;   // up to 6 dice, 2 values each
+    
 };
 
 Fighter Character_creation(){
@@ -207,27 +205,54 @@ int main()
             Fighter_API::Fighter &opponent = battle[1 - turn];
 
             if (turn == 0){
-                cout << current.FighterName << " -> Attack / Defend / Parry / Heal? ";
-                string choice;
-                cin >> choice;
-                choice = ToLowercase(choice);
-                if (choice == "attack")
-                    current.Attack();
-                else if (choice == "defend")
-                    current.Defend();
-                else if (choice == "parry")
-                    current.Parry();
-                else if (choice == "heal")
-                    current.Heal();
-                else
-                    cout << "Invalid choice.\n";
+                // Keep asking until the player commits to a valid action,
+                while (true){
+                    cout << current.FighterName << " -> Attack / Defend / Parry / Heal? ";
+                    string choice;
+                    cin >> choice;
+                    choice = ToLowercase(choice);
+
+                    Action action;
+                    if (choice == "attack")
+                        action = Action::attack;
+                    else if (choice == "defend")
+                        action = Action::defend;
+                    else if (choice == "parry")
+                        action = Action::parry;
+                    else if (choice == "heal")
+                        action = Action::heal;
+                    else{
+                        cout << "Invalid choice. Try again.\n";
+                        continue;
+                    }
+                    
+                    current.stored_action = action;
+                    break;
+                }
             }
             else{
-
-                current.Attack();
+                int random_action = rand() % 4;
+                Action action;
+                switch (random_action){
+                    case 0: 
+                    action = Action::attack;
+                    break;
+                    case 1: 
+                    action = Action::defend; 
+                    break;
+                    case 2: 
+                    action = Action::parry; 
+                    break;
+                    case 3: 
+                    action = Action::heal;  
+                    break;
+                }
+                opponent.stored_action = action;
             }
 
+            // Both sides have now had their action, so the round plays out.
             turn = 1 - turn;   // hand the turn over
+            cout << endl << "TURN: " << turn << endl;
         }
 
         // Battle is over
