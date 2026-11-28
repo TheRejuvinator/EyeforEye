@@ -50,6 +50,14 @@ Fighter Character_creation(){
     cout << "No save file found. Create a new character:\n";
     cout << "Name: ";
     cin >> name;
+    if (name.size() > 32){
+        cout << "Name too long (max 32 characters). Using default.\n";
+        name = "Fighter";
+    }
+    // Optionally reject non-alphanumeric characters
+    for (char &c : name){
+        if (!isalnum(static_cast<unsigned char>(c))) c = '_';
+    }
     health = ReadInt("Health: ");
     strength = ReadInt("Strength: ");
     durability = ReadInt("Durability: ");
@@ -107,22 +115,17 @@ void Save(Fighter_API::Fighter &f){
 }
 
 Fighter_API::Fighter Load(){
-    string filename = "save/save.txt";
-    EnsureSaveDir();
-    ifstream check(filename);
-    bool exists = (bool)check;
-    check.close();
-    if (!exists){
+    ifstream in("save/save.txt");
+    string name;
+    int health = 0, strength = 0, durability = 0;
+    in >> name >> health >> strength >> durability;
+    in.close();
+    if (name.empty() || health <= 0 || strength <= 0 || durability <= 0){
+        // Save is corrupt — fall back to a fresh character
         Fighter_API::Fighter i = Fighter_API::Character_creation();
         Save(i);
         return i;
     }
-    // Load existing save
-    ifstream in(filename);
-    string name;
-    int health, strength, durability;
-    in >> name >> health >> strength >> durability;
-    in.close();
     return Fighter_API::Fighter(name, health, strength, durability);
 }
  

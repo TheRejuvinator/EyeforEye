@@ -92,7 +92,7 @@ inline void ReadNames(const string &filename, vector<string> &first_names, vecto
 inline string ToLowercase(const string &s){
     string result = s;
     for (char &c : result){
-        c = std::tolower(c);
+        c = std::tolower(c);static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     }
     return result;
 }
