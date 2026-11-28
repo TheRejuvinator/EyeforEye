@@ -25,8 +25,9 @@ public:
     }
 
     // Turn actions (stubs to implement) - made explicit inline functions
-    void Attack(Fighter &target) {
+    void Attack(Fighter &target, int damage) {
         std::cout << "Fighter (" << FighterName << ") threw a punch!" << std::endl;
+        target.Health -= damage;
     }
     
     void Defend(Fighter &target) {
@@ -251,6 +252,25 @@ int main()
                     break;
                 }
                 opponent.stored_action = action;
+            }
+
+            //Battle results play out here from choices.
+            for(int i = 0; i < battle.size(); ++i){
+                // The opponent of battle[i] is battle[1 - i]
+                switch(battle[i].stored_action){
+                    case Action::attack:
+                        battle[i].Attack(battle[1 - i], battle[i].Strength);
+                        break;
+                    case Action::defend:
+                        battle[i].Defend(battle[1 - i]);
+                        break;
+                    case Action::parry:
+                        battle[i].Parry(battle[1 - i]);
+                        break;
+                    case Action::heal:
+                        battle[i].Heal(battle[1 - i]);
+                        break;
+                }
             }
 
             // Both sides have now had their action, so the round plays out.
