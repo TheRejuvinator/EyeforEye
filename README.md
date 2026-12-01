@@ -2,7 +2,7 @@
 
 > A C++ console turn-based combat simulator where you fight with trained AI micro models (to be finished).
 
-[![Version](https://img.shields.io/badge/version-0.0.0-9b59b6.svg)](https://github.com/m0nika5658/Combatsimulator)
+[![Version](https://img.shields.io/badge/version-0.0.1-9b59b6.svg)](https://github.com/m0nika5658/Combatsimulator)
 [![C++](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://en.cppreference.com/w/cpp)
 [![Build](https://img.shields.io/badge/build-make-success.svg)](./Makefile)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](https://www.apache.org/licenses/LICENSE-2.0)
