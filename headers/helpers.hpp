@@ -1,18 +1,19 @@
-#pragma once
-// ============================================================
-//  helpers.hpp — shared helper functions
-// ============================================================
-
 #include <iostream>
+#include <fstream>   // ifstream
 #include <string>
 #include <limits>    // numeric_limits
 #include <cctype>    // std::tolower
+#include <cstdlib>   // system
 #include <filesystem>
+#include <thread>    // this_thread::sleep_for
+#include <chrono>    // milliseconds
 using namespace std;
 
+// Forward declaration so the helpers above can call Dialog.
+inline void Dialog(const string &text, int ms_per_char, bool wait_input, bool newline);
+
 // Reads a valid integer from cin, re-asking until the input is a whole number.
-// Reads the input as text and checks that it is all digits,
-// so input like "amy" or "1.52" is rejected and you are told to try again.
+// Reads the input as text and checks that it is all digits
 inline int ReadInt(const string &prompt){
     string input;
     while (true){
@@ -20,7 +21,7 @@ inline int ReadInt(const string &prompt){
         if (!(cin >> input)){
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "That is not a valid whole number. Try again.\n";
+            Dialog("That is not a valid whole number. Try again.", 10, false, true);
             continue;
         }
         // Every character must be a digit (an optional leading minus is allowed)
@@ -42,7 +43,7 @@ inline int ReadInt(const string &prompt){
         }
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "That is not a valid whole number. Try again.\n";
+        Dialog("That is not a valid whole number. Try again.", 10, false, true);
     }
 }
 
@@ -87,8 +88,24 @@ inline void ReadNames(const string &filename, vector<string> &first_names, vecto
     };
 }
 
-// Converts a string to lowercase and returns it.
-// Works on any string, e.g. ToLowercase("Rock") -> "rock".
+//   ms_per_char  — pause between characters (default 40 ms).
+//   wait_input  — if true, pause at the end until the user presses
+//                 Enter (like the "press to continue" prompt).
+//   newline     — if true, print a newline after the text.
+inline void Dialog(const string &text, int ms_per_char = 40, bool wait_input = false, bool newline = false){
+    for (char c : text){
+        cout << c << flush;
+        this_thread::sleep_for(chrono::milliseconds(ms_per_char));
+    }
+    if (newline)
+        cout << endl;
+    if (wait_input){
+        cout << endl << "Press Enter to continue...";
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cin.get();
+    }
+}
+
 inline string ToLowercase(const string &s){
     string result = s;
     for (char &c : result){
@@ -104,3 +121,13 @@ inline void EnsureSaveDir(){
     namespace fs = std::filesystem;
     fs::create_directories("save");
 }
+
+inline void ClearScreen(){
+#if defined(_WIN32)
+    system("cls");
+#else
+    system("clear");
+#endif
+}
+
+

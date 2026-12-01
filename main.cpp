@@ -4,58 +4,24 @@
 #include <cstdlib>   // rand(), srand()
 #include <vector>    // list of names
 #include <ctime>     // time() for seeding rand
-#include "headers/helpers.hpp"  // ReadInt() and other shared helpers
+#include "headers/game.hpp"   // Fighter, enums, and game function declarations
 using namespace std;
 
-enum Action { attack, defend, parry, heal };
+
 namespace Fighter_API {
-class Fighter{
-public:
-    string FighterName;
-    int Health;
-    int Strength;
-    int Durability;
-    Action stored_action;
-
-    Fighter(string fightername_, int health_, int strength_, int durability_){
-        FighterName = fightername_;
-        Health = health_;
-        Strength = strength_;
-        Durability = durability_;
-    }
-
-    // Turn actions (stubs to implement) - made explicit inline functions
-    void Attack(Fighter &target, int damage) {
-        std::cout << "Fighter (" << FighterName << ") threw a punch!" << std::endl;
-        target.Health -= damage;
-    }
-    
-    void Defend(Fighter &target) {
-        std::cout << "Fighter (" << FighterName << ") guarded up!" << std::endl;
-    }
-    
-    void Parry(Fighter &target) {
-        std::cout << "Fighter (" << FighterName << ") blocked the attack!" << std::endl;
-    }
-    
-    void Heal(Fighter &target) {
-        std::cout << "Fighter (" << FighterName << ") recovered health!" << std::endl;
-    }
-    
-};
 
 Fighter Character_creation(){
     // No save file: custom character creation, then save it
     string name;
     int health, strength, durability;
-    cout << "No save file found. Create a new character:\n";
-    cout << "Name: ";
+    Dialog("No save file found. Create a new character:", 10, false, true);
+    Dialog("Name: ", 10, false, false);
     cin >> name;
     if (name.size() > 32){
-        cout << "Name too long (max 32 characters). Using default.\n";
+        Dialog("Name too long (max 32 characters). Using default.", 0, false, true);
         name = "Fighter";
     }
-    // Optionally reject non-alphanumeric characters
+
     for (char &c : name){
         if (!isalnum(static_cast<unsigned char>(c))) c = '_';
     }
@@ -134,8 +100,6 @@ int main()
 {
     //1 = game over, 0 = continue
     int gameover = 0;
-    string minigame_1 = "";
-    string AI_minigame_1 = "";
     // NPC fighter (changes every game)
     Fighter_API::Fighter f1 = Fighter_API::Generate_Fighter();
     // Player fighter (load progress, or create + save if no save exists)
@@ -144,145 +108,22 @@ int main()
     //gameplay entrance
 
     while(gameover == 0){
-        cout << endl << "FIGHTER 1: " << f2.FighterName << ": " << f2.Health << "/" << f2.Strength << "/" << f2.Durability << endl;
-        cout << endl << "VS" << endl;
-        cout << endl << "FIGHTER 2: " << f1.FighterName << ": " << f1.Health << "/" << f1.Strength << "/" << f1.Durability << endl;
+        Dialog("FIGHTER 1: " + f2.FighterName + ": " + to_string(f2.Health) + "/" + to_string(f2.Strength) + "/" + to_string(f2.Durability), 40, false, true);
+        Dialog("VS", 40, false, true);
+        Dialog("FIGHTER 2: " + f1.FighterName + ": " + to_string(f1.Health) + "/" + to_string(f1.Strength) + "/" + to_string(f1.Durability), 40, false, true);
         vector<Fighter_API::Fighter> battle = { f2, f1 };
         int RPS = 3;
-        while(RPS != 3){
-            // rock paper scissors.
-            // if RPS is 1 = won, else if 2 = lost, set to 3 indicating no decision//
-
-            //AI turn
-            int random_minigame_1 = rand() % 3;
-            switch(random_minigame_1){
-                case 0:
-                cout << "NPC: Rock";
-                AI_minigame_1 = "rock";
-                break;
-                case 1:
-                cout << "NPC: Paper";
-                AI_minigame_1 = "paper";
-                break;
-                case 2:
-                cout << "NPC: scissors";
-                AI_minigame_1 = "scissors";
-                break;
-                default:
-                cout << "NPC: None";
-            }
-
-            //Player turn
-            cout << endl << "Who goes first? rock, paper, or scissors?: ";
-            cin >> minigame_1;
-
-            minigame_1 = ToLowercase(minigame_1);
-
-            if (minigame_1 != "rock" && minigame_1 != "paper" && minigame_1 != "scissors"){
-                cout << "Invalid choice. Try again.\n";
-                continue;
-            }
-
-            // Tie: no decision, play again
-            if (AI_minigame_1 == minigame_1){
-                cout << "Tie, Try again.\n";
-                continue;
-            }
-            // rock beats scissors, scissors beats paper, paper beats rock
-            else if ((AI_minigame_1 == "rock" && minigame_1 == "paper") ||
-                     (AI_minigame_1 == "paper" && minigame_1 == "scissors") ||
-                     (AI_minigame_1 == "scissors" && minigame_1 == "rock")){
-                RPS = 1;   // player won
-                break;
-            }
-            else{
-                RPS = 2;   // player lost
-                break;
-            }
-        }
+        RockPaperScissors(RPS);
 
         // Whoever won RPS goes first: player = battle[0], NPC = battle[1]
         int turn = (RPS == 1) ? 0 : 1;
-
-        while (battle[0].Health > 0 && battle[1].Health > 0){
-            Fighter_API::Fighter &current  = battle[turn];
-            Fighter_API::Fighter &opponent = battle[1 - turn];
-
-            if (turn == 0){
-                // Keep asking until the player commits to a valid action,
-                while (true){
-                    cout << current.FighterName << " -> Attack / Defend / Parry / Heal? ";
-                    string choice;
-                    cin >> choice;
-                    choice = ToLowercase(choice);
-
-                    Action action;
-                    if (choice == "attack")
-                        action = Action::attack;
-                    else if (choice == "defend")
-                        action = Action::defend;
-                    else if (choice == "parry")
-                        action = Action::parry;
-                    else if (choice == "heal")
-                        action = Action::heal;
-                    else{
-                        cout << "Invalid choice. Try again.\n";
-                        continue;
-                    }
-                    
-                    current.stored_action = action;
-                    break;
-                }
-            }
-            else{
-                int random_action = rand() % 4;
-                Action action;
-                switch (random_action){
-                    case 0: 
-                    action = Action::attack;
-                    break;
-                    case 1: 
-                    action = Action::defend; 
-                    break;
-                    case 2: 
-                    action = Action::parry; 
-                    break;
-                    case 3: 
-                    action = Action::heal;  
-                    break;
-                }
-                opponent.stored_action = action;
-            }
-
-            //Battle results play out here from choices.
-            for(int i = 0; i < battle.size(); ++i){
-                // The opponent of battle[i] is battle[1 - i]
-                switch(battle[i].stored_action){
-                    case Action::attack:
-                        battle[i].Attack(battle[1 - i], battle[i].Strength);
-                        break;
-                    case Action::defend:
-                        battle[i].Defend(battle[1 - i]);
-                        break;
-                    case Action::parry:
-                        battle[i].Parry(battle[1 - i]);
-                        break;
-                    case Action::heal:
-                        battle[i].Heal(battle[1 - i]);
-                        break;
-                }
-            }
-
-            // Both sides have now had their action, so the round plays out.
-            turn = 1 - turn;   // hand the turn over
-            cout << endl << "TURN: " << turn << endl;
-        }
+        Fight(battle, turn);
 
         // Battle is over
         if (battle[0].Health <= 0)
-            cout << battle[1].FighterName << " wins!\n";
+            Dialog(battle[1].FighterName + " wins!", 40, false, true);
         else
-            cout << battle[0].FighterName << " wins!\n";
+            Dialog(battle[0].FighterName + " wins!", 40, false, true);
         gameover = 1;
 
     }

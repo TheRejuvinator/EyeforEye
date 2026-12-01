@@ -1,6 +1,6 @@
 # ⚔️ EyeforEye
 
-> An open-source C++ console project that aims to replicate turn-based combat systems.
+> A C++ console turn-based combat simulator where you fight with trained AI micro models (to be finished).
 
 [![Version](https://img.shields.io/badge/version-0.0.0-9b59b6.svg)](https://github.com/m0nika5658/Combatsimulator)
 [![C++](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://en.cppreference.com/w/cpp)
@@ -26,12 +26,12 @@ EyeforEye/
 
 | Task | Status | Progress |
 |:-----|:-------|:---------|
-| 🎮 Gameplay functionality (without the training AI stuff) | 🚧 In progress | `[█████████████░░░░░░░░░]` 65% |
+| 🎮 Gameplay functionality (without the training AI stuff) | 🚧 In progress | `[██████████████████░░]` 95% |
 | 🔁 Reworking some systems for the AI | ⏳ Not started | `[░░░░░░░░░░░░░░░░░░]` 0% |
 | 🤖 AI / NPC (TensorFlow C++ or Python) | ⏳ Not started | `[░░░░░░░░░░░░░░░░░░]` 0% |
 | ⚖️ Different model weights for difficulty (AI / NPC) | ⏳ Not started | `[░░░░░░░░░░░░░░░░░░]` 0% |
 
-**Overall progress: `[███░░░░░░░░░░░░░░░░░]` ≈ 16%**
+**Overall progress: `[█████░░░░░░░░░░░░░░░░░]` ≈ 24%**
 
 ---
 
