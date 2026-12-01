@@ -5,6 +5,7 @@
 [![Version](https://img.shields.io/badge/version-0.0.1-9b59b6.svg)](https://github.com/m0nika5658/Combatsimulator)
 [![C++](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://en.cppreference.com/w/cpp)
 [![Build](https://img.shields.io/badge/build-make-success.svg)](./Makefile)
+[![Last Commit](https://img.shields.io/github/last-commit/TheRejuvinator/EyeforEye)](https://github.com/TheRejuvinator/EyeforEye/commits)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
 ---
