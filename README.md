@@ -13,9 +13,18 @@
 
 ```
 EyeforEye/
-├── main.cpp      # Entry point — Player class + demo
-├── Makefile      # Build targets: build, clean, rebuild
-└── README.md     # This documentation
+├── main.cpp          # Entry point — Player class + demo
+├── game.cpp          # Core combat logic — RPS turn order, fight loop, playout
+├── Makefile          # Build targets: build, clean, rebuild
+├── README.md         # This documentation
+├── headers/
+│   ├── game.hpp      # Game class, Fighter_API::Fighter, Action/gamestate enums
+│   └── helpers.hpp   # Utility helpers — ReadInt, ReadNames, Dialog, etc.
+├── Json/
+│   ├── Names.json          # Name pool for procedural NPC naming
+│   └── Names_Modded.json   # Modded name pool
+└── save/
+    └── save.txt    # Character save file (created automatically)
 ```
 
 ---
