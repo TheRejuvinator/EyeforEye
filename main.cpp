@@ -7,6 +7,8 @@
 #include "headers/game.hpp"   // Fighter, enums, and game function declarations
 using namespace std;
 
+//fixed value to detect max
+const int maxvalue = 20;
 
 namespace Fighter_API {
 
@@ -25,10 +27,19 @@ Fighter Character_creation(){
     for (char &c : name){
         if (!isalnum(static_cast<unsigned char>(c))) c = '_';
     }
-    health = ReadInt("Health: ");
-    strength = ReadInt("Strength: ");
-    durability = ReadInt("Durability: ");
-
+    int total = 0;
+    
+    while (true){
+        health = ReadInt("Health (1-10): ");
+        strength = ReadInt("Strength (1-10): ");
+        durability = ReadInt("Durability (1-10): ");
+        total = health + strength + durability;
+        if(total > maxvalue){
+            Dialog("too many points assigned, Try again.", 10, true, true);
+            continue;
+        }
+        break;
+    }
     return Fighter(name, health, strength, durability);
 }
 
@@ -57,11 +68,18 @@ Fighter Generate_Fighter(){
 
     string name = first_names[rand() % first_names.size()] + " " +
                    last_names[rand() % last_names.size()];
-    int health = 50 + rand() % 51;      // 50-100
-    int strength = 1 + rand() % 10;     // 1-10
-    int durability = 1 + rand() % 10;   // 1-10
+    int total = 0;
 
-    return Fighter(name, health, strength, durability);
+    while(true){
+        int health =  1 + rand() % 10;      // 50-100
+        int strength = 1 + rand() % 10;     // 1-10
+        int durability = 1 + rand() % 10;   // 1-10
+        total = health + strength + durability;
+        if(total > maxvalue){
+            continue;
+        }
+        return Fighter(name, health, strength, durability);
+    }
 }
 
 }

@@ -12,41 +12,6 @@ using namespace std;
 // Forward declaration so the helpers above can call Dialog.
 inline void Dialog(const string &text, int ms_per_char, bool wait_input, bool newline);
 
-// Reads a valid integer from cin, re-asking until the input is a whole number.
-// Reads the input as text and checks that it is all digits
-inline int ReadInt(const string &prompt){
-    string input;
-    while (true){
-        cout << prompt;
-        if (!(cin >> input)){
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            Dialog("That is not a valid whole number. Try again.", 10, false, true);
-            continue;
-        }
-        // Every character must be a digit (an optional leading minus is allowed)
-        bool valid = !input.empty();
-        size_t start = 0;
-        if (input[0] == '-'){
-            start = 1;
-        }
-        for (size_t i = start; i < input.size(); i++){
-            if (input[i] < '0' || input[i] > '9'){
-                valid = false;
-                break;
-            }
-        }
-        // 9 digits after the sign always fits in an int.
-        // start < input.size() guarantees at least one digit after an optional minus
-        if (valid && start < input.size() && input.size() - start <= 9){
-            return stoi(input);
-        }
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        Dialog("That is not a valid whole number. Try again.", 10, false, true);
-    }
-}
-
 // Reads one names file (a JSON object with first_names and last_names
 // arrays) and appends its names to the given vectors.
 // Both Json/Names.json and Json/Names_Modded.json share this format:
@@ -88,6 +53,41 @@ inline void ReadNames(const string &filename, vector<string> &first_names, vecto
     };
 }
 
+// Reads a valid integer from cin, re-asking until the input is a whole number.
+// Reads the input as text and checks that it is all digits
+inline int ReadInt(const string &prompt){
+    string input;
+    while (true){
+        cout << prompt;
+        if (!(cin >> input)){
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            Dialog("That is not a valid whole number. Try again.", 10, false, true);
+            continue;
+        }
+        // Every character must be a digit (an optional leading minus is allowed)
+        bool valid = !input.empty();
+        size_t start = 0;
+        if (input[0] == '-'){
+            start = 1;
+        }
+        for (size_t i = start; i < input.size(); i++){
+            if (input[i] < '0' || input[i] > '9'){
+                valid = false;
+                break;
+            }
+        }
+        // 9 digits after the sign always fits in an int.
+        // start < input.size() guarantees at least one digit after an optional minus
+        if (valid && start < input.size() && input.size() - start <= 9){
+            return stoi(input);
+        }
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        Dialog("That is not a valid whole number. Try again.", 10, false, true);
+    }
+}
+
 //   ms_per_char  — pause between characters (default 40 ms).
 //   wait_input  — if true, pause at the end until the user presses
 //                 Enter (like the "press to continue" prompt).
@@ -109,7 +109,7 @@ inline void Dialog(const string &text, int ms_per_char = 40, bool wait_input = f
 inline string ToLowercase(const string &s){
     string result = s;
     for (char &c : result){
-        c = std::tolower(c);static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+        c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     }
     return result;
 }

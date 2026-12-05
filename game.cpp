@@ -12,19 +12,17 @@ void RockPaperScissors(int &RPS){
         int random_minigame_1 = rand() % 3;
         switch(random_minigame_1){
             case 0:
-                Dialog("NPC: Rock", 40, false, false);
                 AI_minigame_1 = "rock";
                 break;
             case 1:
-                Dialog("NPC: Paper", 40, false, false);
                 AI_minigame_1 = "paper";
                 break;
             case 2:
-                Dialog("NPC: scissors", 40, false, false);
                 AI_minigame_1 = "scissors";
                 break;
             default:
-                Dialog("NPC: None", 40, false, false);
+                Dialog("NPC: Null Error", 40, false, false);
+                exit(1);
         }
 
         //Player turn
@@ -99,13 +97,17 @@ Action AI_select(Fighter_API::Fighter &current){
 
 Action Fight_select(Fighter_API::Fighter &current){
     while (true){
-        Dialog(current.FighterName + " -> Attack / Defend / Heal? ", 25, false, false);
+        Dialog(current.FighterName + " -> Attack / Defend / Heal / Quit? ", 25, false, false);
         string choice;
         cin >> choice;
         choice = ToLowercase(choice);
 
         Action action;
-        if (choice == "attack")
+        if (choice == "quit"){
+            Dialog("Thanks for playing!", 10, false, true);
+            exit(0);
+        }
+        else if (choice == "attack")
             action = Action::attack;
         else if (choice == "defend")
             action = Action::defend;

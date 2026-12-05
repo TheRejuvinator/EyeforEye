@@ -53,10 +53,10 @@ Compile the project and produce the **`eyeforeye`** executable:
 make
 ```
 
-Warnings are on by default; to build without them:
+Warnings are off by default; to build with them:
 
 ```bash
-make WARN=0
+make WARN=1
 ```
 
 ---
@@ -91,7 +91,7 @@ Linux, macOS, and Windows are all supported out of the box — no extra installa
 The game writes to `save/save.txt`. If the `save/` folder doesn't exist, the game creates it automatically before saving. If `save/save.txt` doesn't exist, the game creates a new character and saves it; otherwise it loads your previous character from there. Delete `save/save.txt` to start fresh.
 
 **Which compiler flags are used?**
-The `Makefile` compiles with `-std=c++17`. Warnings are enabled by default (`-Wall -Wextra`) but are optional — pass `WARN=0` to build without warnings, e.g. `make WARN=0`.
+The `Makefile` compiles with `-std=c++17`. Warnings are disabled by default — pass `WARN=1` to build with warnings enabled (`-Wall -Wextra`), e.g. `make WARN=1`.
 
 ---
 

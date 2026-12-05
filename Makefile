@@ -2,7 +2,8 @@
 #  EyeforEye — Makefile
 #
 #  Quick start:
-#    make          build the executable
+#    make          build the executable (no warnings)
+#    make WARN=1   build WITH warnings (-Wall -Wextra)
 #    make clean    remove build artifacts
 #    make rebuild  clean + build in one step
 # ============================================================
@@ -11,10 +12,10 @@
 CXX      := g++                        # C++ compiler
 CXXFLAGS := -std=c++17                # C++17 standard
 
-# Warnings are ON by default, but are an optional choice:
-#   make          build WITH warnings (-Wall -Wextra)
-#   make WARN=0   build WITHOUT warnings
-WARN     ?= 1
+# Warnings are OFF by default, but are an optional choice:
+#   make          build WITHOUT warnings
+#   make WARN=1   build WITH warnings (-Wall -Wextra)
+WARN     ?= 0
 ifeq ($(WARN),1)
 CXXFLAGS += -Wall -Wextra
 endif
