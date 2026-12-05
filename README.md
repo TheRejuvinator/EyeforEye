@@ -1,6 +1,6 @@
 # ⚔️ EyeforEye
 
-> A C++ console turn-based combat simulator where you fight with trained AI micro models (to be finished).
+> A C++ console turn-based combat simulator where you fight AI opponents trained with tabular Q-learning (to be finished).
 
 [![Version](https://img.shields.io/badge/version-0.0.1-9b59b6.svg)](https://github.com/m0nika5658/Combatsimulator)
 [![C++](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://en.cppreference.com/w/cpp)
@@ -16,10 +16,12 @@
 EyeforEye/
 ├── main.cpp          # Entry point — Player class + demo
 ├── game.cpp          # Core combat logic — RPS turn order, fight loop, playout
+├── Ai.cpp            # 
 ├── Makefile          # Build targets: build, clean, rebuild
 ├── README.md         # This documentation
 ├── headers/
 │   ├── game.hpp      # Game class, Fighter_API::Fighter, Action/gamestate enums
+│   ├── ai.hpp        # 
 │   └── helpers.hpp   # Utility helpers — ReadInt, ReadNames, Dialog, etc.
 ├── Json/
 │   ├── Names.json          # Name pool for procedural NPC naming
@@ -37,11 +39,11 @@ EyeforEye/
 | Task | Status | Progress |
 |:-----|:-------|:---------|
 | 🎮 Gameplay functionality (without the training AI stuff) | 🚧 In progress | `[██████████████████░░]` 95% |
-| 🔁 Reworking some systems for the AI | ⏳ Not started | `[░░░░░░░░░░░░░░░░░░]` 0% |
-| 🤖 AI / NPC (TensorFlow C++ or Python) | ⏳ Not started | `[░░░░░░░░░░░░░░░░░░]` 0% |
-| ⚖️ Different model weights for difficulty (AI / NPC) | ⏳ Not started | `[░░░░░░░░░░░░░░░░░░]` 0% |
+| 🧠 Q-learning core (state encoding, Q-table, ε-greedy, Bellman update) | ⏳ Not started | `[░░░░░░░░░░░░░░░░░░]` 0% |
+| 🏋️ Self-play training loop (episodes, ε decay, reward shaping) | ⏳ Not started | `[░░░░░░░░░░░░░░░░░░]` 0% |
+| ⚖️ Difficulty tiers via ε / Q-table variants (AI / NPC) | ⏳ Not started | `[░░░░░░░░░░░░░░░░░░]` 0% |
 
-**Overall progress: `[█████░░░░░░░░░░░░░░░░░]` ≈ 24%**
+**Overall progress: `[████░░░░░░░░░░░░░░░░░░]` ≈ 20%**
 
 ---
 

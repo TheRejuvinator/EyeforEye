@@ -23,8 +23,8 @@ endif
 LDFLAGS  :=                           # linker flags (none needed)
 
 # ---- Sources & output -----------------------------------------
-SOURCES  := main.cpp game.cpp          # all source files to compile
-HEADERS  := headers/helpers.hpp headers/game.hpp   # header files (not compiled, but tracked)
+SOURCES  := main.cpp game.cpp Ai.cpp          # all source files to compile
+HEADERS  := headers/helpers.hpp headers/game.hpp headers/ai.hpp   # header files (not compiled, but tracked)
 TARGET   := eyeforeye                  # name of the final executable
 
 # ---- Targets --------------------------------------------------
